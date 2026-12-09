@@ -1,0 +1,14 @@
+seeds: [42, 43, 44]          # main neural comparison uses >= 3 seeds
+data:
+  n_sessions: 6000
+  n_users: 300
+  anomaly_rate: 0.04
+  days: 60
+  start_date: "2026-01-05"
+split:
+  train: 0.6                 # temporal split, whole sessions only
+  val: 0.2                   # test = remaining 0.2
+  unseen_anomaly_type: enumeration   # hidden from train/val, present in test
+evaluation:
+  metrics: [pr_auc, f1, precision, recall, fpr, train_time, inference_time]
+  threshold_selected_on: validation
